@@ -1,0 +1,161 @@
+/* --- RESET STYLES --- */
+body, html {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  overflow: hidden;
+}
+
+/* --- MAIN CONTAINER WITH RESPONSIVE BACKGROUND GIF --- */
+.main-container {
+  height: 100vh;
+  width: 100vw;
+  background: url("/ayyappa.gif") center center / cover no-repeat fixed;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  text-align: center;
+  padding: 0 20px;
+  backdrop-filter: brightness(0.75);
+  animation: fadeZoom 1.4s ease-out forwards;
+}
+
+/* --- GOLDEN SHINE OVERLAY --- */
+.main-container::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    rgba(0,0,0,0.35),
+    rgba(0,0,0,0.6)
+  );
+  z-index: -1;
+}
+
+/* --- TITLE --- */
+.title {
+  font-size: 36px;
+  color: #ffefb3;
+  text-shadow: 0 4px 12px rgba(0,0,0,0.8);
+  margin-bottom: 25px;
+  animation: floatText 4s ease-in-out infinite;
+}
+
+/* --- INVITE BUTTON --- */
+.invite-btn {
+  padding: 16px 36px;
+  font-size: 20px;
+  font-weight: bold;
+  color: #fff;
+  background: linear-gradient(45deg, #ffb347, #ffcc33);
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  box-shadow: 0 6px 18px rgba(255,184,71,0.5);
+  animation: pulseGlow 2.5s infinite ease-in-out;
+}
+
+.invite-btn:hover {
+  transform: scale(1.08);
+  box-shadow: 0 8px 28px rgba(255,184,71,0.8);
+}
+
+/* --- BUTTON SHINE EFFECT ON HOVER --- */
+.invite-btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 120%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255,255,255,0.7),
+    transparent
+  );
+  transform: skewX(-20deg);
+}
+
+.invite-btn:hover::after {
+  animation: shine 0.9s forwards;
+}
+
+/* --- ANIMATIONS --- */
+@keyframes fadeZoom {
+  0% { opacity: 0; transform: scale(1.08); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes floatText {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes pulseGlow {
+  0% {
+    box-shadow: 0 0 12px rgba(255,184,71,0.4),
+                0 0 25px rgba(255,184,71,0.3);
+  }
+  50% {
+    box-shadow: 0 0 22px rgba(255,184,71,0.8),
+                0 0 38px rgba(255,184,71,0.6);
+  }
+  100% {
+    box-shadow: 0 0 12px rgba(255,184,71,0.4),
+                0 0 25px rgba(255,184,71,0.3);
+  }
+}
+
+@keyframes shine {
+  0% { left: -120%; }
+  100% { left: 120%; }
+}
+
+/* --- RESPONSIVE STYLES --- */
+
+/* Tablets */
+@media (max-width: 992px) {
+  .title {
+    font-size: 30px;
+    margin-bottom: 20px;
+  }
+  .invite-btn {
+    padding: 14px 30px;
+    font-size: 18px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .title {
+    font-size: 24px;
+    margin-bottom: 15px;
+  }
+  .invite-btn {
+    padding: 12px 24px;
+    font-size: 16px;
+  }
+  .main-container {
+    padding: 0 15px;
+  }
+}
+
+/* --- ENSURE BACKGROUND GIF FITS ON ALL SCREENS --- */
+@media (max-height: 700px) {
+  .main-container {
+    background-size: contain;
+    background-position: center;
+  }
+}
